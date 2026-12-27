@@ -41,6 +41,8 @@ jobs:
           udid=$(tests/boot-sim.sh ${{ inputs.device }})
           echo "UDID=$udid" >> "$GITHUB_ENV"
           tests/add-webclip.sh "$udid" http://localhost:8080/ effKader app/View/icon-192.png
+          open -a Simulator --args -CurrentDeviceUDID "$udid"
+          sleep 30
           xcrun simctl list devices | grep "$udid"
       - name: 退到后台再打开
         run: python3 tests/pwa-resume.py "$UDID" admin@example.com ios-test-password-1 "${{ inputs.waits }}"

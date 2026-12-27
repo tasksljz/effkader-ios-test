@@ -22,7 +22,12 @@ def idb(*args, check=True):
     return r.stdout
 
 def elements():
-    return json.loads(idb('ui', 'describe-all', '--json'))
+    # 刚开机、主屏幕还没就绪时无障碍服务会报「no frontmost application」：当作暂时没有元素
+    try:
+        return json.loads(idb('ui', 'describe-all', '--json'))
+    except (RuntimeError, ValueError) as e:
+        print('  ' + str(e)[:200], flush=True)
+        return []
 
 def find(pred, timeout=30):
     end = time.time() + timeout
@@ -48,8 +53,9 @@ def home():
 
 def open_app():
     home()
-    icon = find(lambda e: (e.get('AXLabel') or '') == APP, 30)
+    icon = find(lambda e: (e.get('AXLabel') or '') == APP, 90)
     if not icon:
+        shot('home-screen')
         print(json.dumps(elements(), ensure_ascii=False)[:4000])
         raise RuntimeError('主屏幕上找不到图标 ' + APP)
     tap(icon)
