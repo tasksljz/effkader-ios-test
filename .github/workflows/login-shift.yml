@@ -1,69 +1,34 @@
 name: 登录后整页上移（100svh 复核）
+# 用 SSHub 写的测试程序（公开仓库 tasksljz/login-shift-test：XCUITest 操作 Safari 和主屏幕应用，替身服务回放 effKader 0.2.261 的页面），
+# 在 GitHub 的 macOS 26 机器（iOS 26.5 模拟器）上复跑：A = 原样，E = 只把 html、body 的 100svh 删掉，两种轮流登录。
 on:
   workflow_dispatch:
     inputs:
-      rounds:
-        description: 每份构建登录几次
-        default: '10'
+      each:
+        description: 每种登录几次
+        default: '15'
 
 jobs:
-  login-shift:
+  phone:
     if: ${{ !github.event.repository.private }}
-    runs-on: macos-26
-    timeout-minutes: 120
+    name: 第 ${{ matrix.part }} 份
     strategy:
       fail-fast: false
       matrix:
-        variant: [原样, 删掉100svh]
-    env:
-      VARIANT: ${{ matrix.variant }}
+        part: [1, 2]
+    runs-on: macos-26
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: tasksljz/login-shift-test
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
-      - name: 删掉 index.html 里的 height 100svh
-        if: matrix.variant == '删掉100svh'
-        run: |
-          sed -i '' '/height: 100svh;/d' app/View/index.html
-          grep -n -A3 "html," app/View/index.html | head -8
-      - name: 安装 idb 和 Pillow
-        run: |
-          brew tap facebook/fb
-          brew trust --formula facebook/fb/idb-companion
-          brew install idb-companion
-          pip3 install --break-system-packages fb-idb pillow
-      - name: 启动本系统并初始化管理员
-        run: |
-          cat > restart.sh <<'SH'
-          pkill -f "node Server.mjs" || true
-          sleep 2
-          rm -f app/Data/secrets.json
-          (cd app && nohup node Server.mjs >> ../server.log 2>&1 &)
-          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8080/ && exit 0; sleep 1; done
-          exit 1
-          SH
-          chmod +x restart.sh && ./restart.sh
-          curl -sf -X POST http://localhost:8080/api/v1/auth/setup \
-            -H 'content-type: application/json' -H 'X-System-Request: 1' \
-            -d '{"email":"admin@example.com","name":"Admin","password":"ios-test-password-1"}'
-          # 初始化后自动登录了这个 curl 的会话；重启一次让页面从登录页开始
-          ./restart.sh
-      - name: 启动 iOS 26 模拟器
-        run: |
-          xcrun simctl list runtimes
-          udid=$(tests/boot-sim.sh iPhone 26)
-          echo "UDID=$udid" >> "$GITHUB_ENV"
-          xcrun simctl list devices | grep "$udid"
-          open -a Simulator --args -CurrentDeviceUDID "$udid"
-          sleep 30
-      - name: 反复登录
-        run: python3 tests/login-shift.py "$UDID" admin@example.com ios-test-password-1 "${{ inputs.rounds }}" ./restart.sh
-      - name: 上传截图和日志
+      - run: brew install --quiet xcodegen
+      - run: node test/run.mjs
+        env: { DELAY: '0', EACH: '${{ inputs.each }}', VARIANTS: 'A,E', MINUTES: '70' }
+      - name: 汇总
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: login-shift-${{ strategy.job-index }}
-          path: |
-            screenshots/
-            server.log
+        run: echo "见上一步日志末尾的 RESULT 行（A = 原样，E = 删掉 100svh）"
