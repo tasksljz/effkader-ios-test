@@ -25,6 +25,7 @@ jobs:
       - name: 安装 idb 和 Pillow
         run: |
           brew tap facebook/fb
+          brew trust --formula facebook/fb/idb-companion
           brew install idb-companion
           pip3 install --break-system-packages fb-idb pillow
       - name: 启动本系统并初始化管理员
