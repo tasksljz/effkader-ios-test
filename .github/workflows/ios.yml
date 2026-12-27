@@ -30,7 +30,11 @@ jobs:
           sudo safaridriver --enable
           nohup safaridriver -p 4444 > safaridriver.log 2>&1 &
           sleep 3
-          xcrun simctl list devices available | grep -E "iPhone|iPad" | head -20
+      - name: 先启动模拟器（冷启动时 safaridriver 等 Safari 会超时）
+        run: |
+          udid=$(tests/boot-sim.sh ${{ matrix.device }})
+          xcrun simctl openurl "$udid" http://localhost:8080/
+          sleep 15
       - name: Safari（iOS 模拟器）冒烟测试
         run: node tests/ios-smoke.mjs ${{ matrix.device }} http://localhost:8080/
       - name: 上传截图和日志

@@ -1,0 +1,50 @@
+name: PWA 退到后台再打开
+on:
+  workflow_dispatch:
+    inputs:
+      waits:
+        description: 每一轮在后台等待的秒数（逗号分隔）
+        default: '30,120,300,600,900,1200'
+      device:
+        description: iPhone 或 iPad
+        default: iPhone
+
+jobs:
+  pwa-resume:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 安装 idb 和 Pillow
+        run: |
+          brew tap facebook/fb
+          brew install idb-companion
+          pip3 install --break-system-packages fb-idb pillow
+      - name: 启动本系统并初始化管理员
+        working-directory: app
+        run: |
+          nohup node Server.mjs > ../server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8080/ && break; sleep 1; done
+          curl -sf -X POST http://localhost:8080/api/v1/auth/setup \
+            -H 'content-type: application/json' -H 'X-System-Request: 1' \
+            -d '{"email":"admin@example.com","name":"Admin","password":"ios-test-password-1"}'
+      - name: 启动模拟器、添加到主屏幕
+        run: |
+          udid=$(tests/boot-sim.sh ${{ inputs.device }})
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          tests/add-webclip.sh "$udid" http://localhost:8080/ effKader app/View/icon-192.png
+          xcrun simctl list devices | grep "$udid"
+      - name: 退到后台再打开
+        run: python3 tests/pwa-resume.py "$UDID" admin@example.com ios-test-password-1 "${{ inputs.waits }}"
+      - name: 上传截图和日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pwa-resume
+          path: |
+            screenshots/
+            server.log
