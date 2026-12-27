@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build 6aea9e2f3e9b2d8f */
+var e={key:"demotasks",label:"Tasks",order:151,parent:"demogroup",perms:{"demotasks.view":{label:"View tasks"}},tabs:[{key:"main",label:"Tasks",path:"/demotasks",perm:"demotasks.view",entry:"modules/demotasks/demotasks-main.js"}],headerMenu:[{key:"demotasks-settings",label:"Settings",entry:"modules/demotasks/demotasks-settings.js"}]};export{e as default};

@@ -1,0 +1,44 @@
+name: iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  safari-ios:
+    # 只在公开仓库里跑：私有仓库的 macOS 分钟数按 10 倍计费，有额度限制
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 启动本系统（构建产物）
+        working-directory: app
+        run: |
+          nohup node Server.mjs > ../server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8080/ && exit 0; sleep 1; done
+          cat ../server.log; exit 1
+      - name: 启动 safaridriver
+        run: |
+          sudo safaridriver --enable
+          nohup safaridriver -p 4444 > safaridriver.log 2>&1 &
+          sleep 3
+          xcrun simctl list devices available | grep -E "iPhone|iPad" | head -20
+      - name: Safari（iOS 模拟器）冒烟测试
+        run: node tests/ios-smoke.mjs ${{ matrix.device }} http://localhost:8080/
+      - name: 上传截图和日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-${{ matrix.device }}
+          path: |
+            screenshots/
+            server.log
+            safaridriver.log
