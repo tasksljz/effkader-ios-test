@@ -8,11 +8,14 @@ on:
       device:
         description: iPhone 或 iPad
         default: iPhone
+      runner:
+        description: 运行器（macos-latest 排不上时换 macos-15、macos-26 或 macos-15-intel）
+        default: macos-latest
 
 jobs:
   pwa-resume:
     if: ${{ !github.event.repository.private }}
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
