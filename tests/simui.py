@@ -66,13 +66,16 @@ class Sim:
         for _ in range(3):
             if not self.tap_any(['Close', 'Continue', 'Not Now', 'OK', '关闭', '继续'], 4):
                 break
-        if not self.tap_any(['Share', '分享'], 8):
-            if not self.tap_any(['More', 'Page Menu', 'More options', '更多'], 10):
+        # iOS 26 的 Safari：分享藏在「更多」里，菜单里可能还有一层「更多」，逐层点开直到看到「分享」
+        for _ in range(4):
+            if self.tap_any(['Share', '分享', 'Share…'], 5):
+                break
+            if not self.tap_any(['More', 'Page Menu', 'More options', '更多'], 8):
                 self.shot('safari-no-share')
                 raise RuntimeError('Safari 里找不到分享或更多按钮：' + ' | '.join(self.labels()))
-            if not self.tap_any(['Share', '分享'], 10, contains=True):
-                self.shot('safari-menu')
-                raise RuntimeError('菜单里找不到分享：' + ' | '.join(self.labels()))
+        else:
+            self.shot('safari-menu')
+            raise RuntimeError('菜单里找不到分享：' + ' | '.join(self.labels()))
         for _ in range(4):
             if self.tap_any(['Add to Home Screen', '添加到主屏幕'], 6):
                 break
