@@ -51,12 +51,49 @@ def home():
     idb('ui', 'button', 'HOME')
     time.sleep(2)
 
+def labels():
+    return [f"{e.get('type')}:{e.get('AXLabel')}" for e in elements() if e.get('AXLabel')]
+
+def tap_any(names, timeout=20, contains=False):
+    def ok(e):
+        lab = (e.get('AXLabel') or '').strip()
+        return any((n in lab) if contains else (lab == n) for n in names)
+    e = find(ok, timeout)
+    if not e:
+        return False
+    tap(e)
+    time.sleep(2)
+    return True
+
+def add_via_safari(url):
+    # 照真人的做法：Safari 打开 → 分享 → 添加到主屏幕 → 添加（打开方式为 Web App）
+    subprocess.run(['xcrun', 'simctl', 'openurl', udid, url], check=True)
+    time.sleep(10)
+    if not tap_any(['Share', '分享'], 8):
+        if not tap_any(['More', 'Page Menu', 'More options', '更多'], 10):
+            raise RuntimeError('Safari 里找不到分享或更多按钮：' + ' | '.join(labels()))
+        if not tap_any(['Share', '分享'], 10, contains=True):
+            raise RuntimeError('菜单里找不到分享：' + ' | '.join(labels()))
+    for _ in range(4):
+        if tap_any(['Add to Home Screen', '添加到主屏幕'], 6):
+            break
+        idb('ui', 'swipe', '200', '780', '200', '420')
+        time.sleep(1)
+    else:
+        raise RuntimeError('分享面板里找不到添加到主屏幕：' + ' | '.join(labels()))
+    if not tap_any(['Add', '添加'], 15):
+        raise RuntimeError('找不到添加按钮：' + ' | '.join(labels()))
+    time.sleep(3)
+
 def open_app():
     home()
-    icon = find(lambda e: (e.get('AXLabel') or '') == APP, 90)
+    icon = find(lambda e: (e.get('AXLabel') or '') == APP, 20)
     if not icon:
-        shot('home-screen')
-        print(json.dumps(elements(), ensure_ascii=False)[:4000])
+        # 主屏幕第一页没有就往左翻一页再找
+        idb('ui', 'swipe', '350', '500', '50', '500'); time.sleep(2)
+        icon = find(lambda e: (e.get('AXLabel') or '') == APP, 10)
+    if not icon:
+        print('主屏幕上的图标：' + ' | '.join(labels()), flush=True)
         raise RuntimeError('主屏幕上找不到图标 ' + APP)
     tap(icon)
     time.sleep(6)
@@ -68,6 +105,14 @@ def diff_top(a, b, h=260):
     # 状态栏的时间、电量会变：只数明显不同（> 40）的像素占比
     hist = da.histogram()
     return sum(hist[41:]) / (w * h)
+
+# 主屏幕上还没有图标（写 WebClips 不起作用时）就照真人的做法从 Safari 添加
+home()
+if not find(lambda e: (e.get('AXLabel') or '') == APP, 20):
+    print('WebClips 没有生效，改从 Safari 添加到主屏幕', flush=True)
+    add_via_safari('http://localhost:8080/')
+    # Safari 添加时名字取页面标题
+    APP = os.environ.get('APP_TITLE', APP)
 
 # 第一次打开、登录
 open_app()
