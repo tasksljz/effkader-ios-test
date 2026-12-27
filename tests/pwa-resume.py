@@ -69,6 +69,10 @@ def add_via_safari(url):
     # 照真人的做法：Safari 打开 → 分享 → 添加到主屏幕 → 添加（打开方式为 Web App）
     subprocess.run(['xcrun', 'simctl', 'openurl', udid, url], check=True)
     time.sleep(10)
+    # 第一次打开 Safari 会弹介绍（「书签、分享在更多菜单里」这类），先关掉
+    for _ in range(3):
+        if not tap_any(['Close', 'Continue', 'Not Now', 'OK', '关闭', '继续'], 4):
+            break
     if not tap_any(['Share', '分享'], 8):
         if not tap_any(['More', 'Page Menu', 'More options', '更多'], 10):
             raise RuntimeError('Safari 里找不到分享或更多按钮：' + ' | '.join(labels()))
