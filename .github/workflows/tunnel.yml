@@ -48,7 +48,11 @@ jobs:
             done
             echo "try $try ($proto): $URL -> HTTP $code"
             [ "$code" = 200 ] && break
-            echo "----- cf.log -----"; cat cf.log; echo "----- server.log -----"; tail -20 server.log
+            echo "ip=$ip"; which dig || true
+            echo "----- 本机带这个 Host 访问 -----"; curl -s -o /dev/null -w '%{http_code}\n' -H "Host: $host" -H "X-Forwarded-For: 1.2.3.4" http://127.0.0.1:8080/ || true
+            echo "----- 从外面访问（详细）-----"; sudo resolvectl flush-caches || true; curl -sv -m 15 -o /dev/null "$URL/" 2>&1 | tail -25 || true
+            echo "----- cf.log 末尾 -----"; tail -15 cf.log
+            echo "----- 请求日志 -----"; find app/Data -name '*.log' -newer server.log -exec tail -5 {} + 2>/dev/null || ls -R app/Data | head -30
           done
           [ "$code" = 200 ] || exit 1
           echo "TUNNEL_URL=$URL (HTTP $code)"
