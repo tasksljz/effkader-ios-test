@@ -1,0 +1,39 @@
+name: 线上测试地址（trycloudflare）
+# 手动触发：在 GitHub 的 Ubuntu 运行器上启动 app/Server.mjs，用 cloudflared 开一个 trycloudflare 临时隧道，
+# 地址打在日志「开隧道」一步里；运行器保持指定的分钟数后结束（地址随之失效）。每次运行都是全新数据（初始化页）。
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 保持多少分钟（最多 340）
+        default: '340'
+
+jobs:
+  tunnel:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 启动服务
+        run: |
+          (cd app && nohup node Server.mjs > ../server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+          tail -5 server.log
+      - name: 开隧道
+        run: |
+          curl -sSL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          nohup ./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080 > cf.log 2>&1 &
+          for i in $(seq 1 60); do URL=$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | grep -v '//api\.' | head -1); [ -n "$URL" ] && break; sleep 2; done
+          [ -n "$URL" ] || { cat cf.log; exit 1; }
+          for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/"); [ "$code" = 200 ] && break; sleep 2; done
+          echo "TUNNEL_URL=$URL (HTTP $code)"
+          echo "### 线上测试地址：$URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: 保持运行
+        run: |
+          m=${{ inputs.minutes }}; [ "$m" -gt 340 ] && m=340
+          sleep $((m * 60))
