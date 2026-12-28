@@ -27,6 +27,7 @@ export default {
   "The management panel failed to load, please reload and try again": "管理面板加载失败，请刷新后重试",
   "The charts failed to load, please reload and try again": "图表加载失败，请刷新后重试",
   "Loading failed, please check the network and try again.": "加载失败，请检查网络后重试。",
+  "Management panel": "管理面板",
   "Management panel – @{name}": "管理面板 – @{name}",
   "Choose a module": "选择模块",
   "Choose a page": "选择页面",
@@ -594,4 +595,5 @@ export default {
   "__DEPRECATED__@{n} tasks processed": "已处理 @{n} 个任务",
   "__DEPRECATED__Loading failed": "加载失败",
   "__DEPRECATED__Task": "任务",
+  "Compact cards": "紧凑卡片",
 };

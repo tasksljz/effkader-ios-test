@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 6aea9e2f3e9b2d8f */
+/*! © 2026 effwerk · build 557e71d58af8e6b8 */
 var e={key:"audit",label:"Audit",order:50,perms:{"audit.view":{label:"View the audit log",help:"Who changed what, and when."}},routes:[{method:"GET",path:"/api/v1/audit",perm:"audit.view",handler:"search"},{method:"GET",path:"/api/v1/audit/counts",perm:"audit.view",handler:"counts"}],panel:[{key:"audit",label:"Audit log",perm:"audit.view",group:{key:"logs",label:"Logs"},entry:"pages/page-main/page-panel/panel-audit.js"}]};export{e as default};

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 6aea9e2f3e9b2d8f */
+/*! © 2026 effwerk · build 557e71d58af8e6b8 */
 import{css as e}from"../lit.js";const s=e`
   :host {
     /* 分组照用途排（底色 / 填充、边框、文字、状态色与焦点、遮罩 / 阴影、尺寸与字体），和示例页「设计变量」那张表一致。

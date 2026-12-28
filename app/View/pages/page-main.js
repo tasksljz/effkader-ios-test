@@ -1,8 +1,8 @@
-/*! © 2026 effwerk · build 6aea9e2f3e9b2d8f */
+/*! © 2026 effwerk · build 557e71d58af8e6b8 */
 import{LitElement as A,html as p,css as q,nothing as g,staticHtml as C,unsafeStatic as E}from"../lit.js";import{tokens as z}from"../components/theme.js";import{stateChanged as d}from"../utils/state.js";import{blockImageMenu as H}from"../utils/imagemenu.js";import{registerTopEdge as M}from"../utils/topedge.js";import*as b from"../service/api.js";import*as L from"../service/events.js";import*as T from"../service/loader.js";import*as R from"../service/netstatus.js";import*as i from"../service/router.js";import*as a from"../service/session.js";import*as u from"../service/toast.js";import*as D from"../utils/pageswitch.js";import*as I from"../utils/iconpack.js";import"../components/effwerk-scroll.js";import"../components/effwerk-notice.js";import"../components/effwerk-button.js";import"../components/effwerk-icon.js";import"./page-main/main-header.js";import"./page-main/main-content.js";import"./page-main/main-placeholder.js";import{T as f,subscribe as B,unsubscribe as U}from"../utils/i18n.js";const v="dashboard",K=74,k=40,N=250,_=120,j=120,F=/^ResizeObserver loop (completed with undelivered notifications|limit exceeded)/;class G extends A{static properties={note:{attribute:!1}};static styles=[z,q`
-      /* **铺满用 absolute + inset: 0，不跟 body 的 100svh**（DESIGN §7.2.3）：iOS 26 的主屏幕 App 偶尔把视口单位算错一个状态栏高度
+      /* **铺满用 absolute + inset: 0，不跟 body 的高度**（DESIGN §7.2.3「整页高度不用 100svh」）：iOS 26 的主屏幕 App 偶尔把视口单位算错一个状态栏高度
          （用户录屏：滚到底松手后最后一张卡被屏幕底边截掉约 60px，只有往上拉时才露出来；WebKit bug 301108、316008），
-         body 的 100svh 一错，唯一的滚动区底边就落到屏幕外。body 不定位，absolute 的参照就是初始包含块（视口本身，不看 html、body 的高），
+         body 原来写的 100svh 一错，唯一的滚动区底边就落到屏幕外。body 不定位，absolute 的参照就是初始包含块（视口本身，不看 html、body 的高），
          和顶栏、回到顶部按钮（fixed）放在同一块里，不管哪个单位错、错多少。**不用 fixed**：fixed 自己就成一个层叠上下文，
          里面的面板（z 901）会压不过挂在 body 上的遮罩（z 900）；absolute 不写 z-index 不成层叠上下文。别的浏览器里大小、位置都不变 */
       :host {

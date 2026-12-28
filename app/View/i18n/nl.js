@@ -27,6 +27,7 @@ export default {
   "The management panel failed to load, please reload and try again": "Het beheerpaneel kon niet worden geladen, laad opnieuw en probeer het nogmaals",
   "The charts failed to load, please reload and try again": "De grafieken konden niet worden geladen, laad opnieuw en probeer het nogmaals",
   "Loading failed, please check the network and try again.": "Laden mislukt, controleer het netwerk en probeer het opnieuw.",
+  "Management panel": "Beheerpaneel",
   "Management panel – @{name}": "Beheerpaneel – @{name}",
   "Choose a module": "Kies een module",
   "Choose a page": "Kies een pagina",
@@ -594,4 +595,5 @@ export default {
   "__DEPRECATED__@{n} tasks processed": "@{n} taken verwerkt",
   "__DEPRECATED__Loading failed": "Laden mislukt",
   "__DEPRECATED__Task": "Taak",
+  "Compact cards": "Compacte kaarten",
 };

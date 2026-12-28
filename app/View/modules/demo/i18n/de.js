@@ -33,6 +33,7 @@ export default {
   "Archived": "Archiviert",
   "Restored": "Wiederhergestellt",
   "Item": "Eintrag",
+  "Item · @{code}": "Eintrag · @{code}",
   "Someone else has changed this item.": "Jemand anderes hat diesen Eintrag geändert.",
   "Create": "Anlegen",
   "Continue creating": "Weitere anlegen",

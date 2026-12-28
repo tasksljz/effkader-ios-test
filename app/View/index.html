@@ -17,10 +17,11 @@
       --effwerk-font: "PingFang SC", "Helvetica Neue", var(--effwerk-font-native, Arial), "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
     }
 
+    /* 整页高度只用 100%，不用 100svh（DESIGN §7.2.3「整页高度不用 100svh」）：iOS 26 的主屏幕 App 装好后再打开，
+       常把 100svh 算成整个屏幕（多一条状态栏），整页因此能滚，键盘把它推上去后回不来 */
     html,
     body {
       height: 100%;
-      height: 100svh;
       overflow: hidden;
       overscroll-behavior: none;
     }

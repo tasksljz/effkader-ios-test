@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 6aea9e2f3e9b2d8f */
+/*! © 2026 effwerk · build 557e71d58af8e6b8 */
 import{LitElement as m,css as w,html as c,nothing as k}from"../../lit.js";import{tokens as b}from"../../components/theme.js";import{source as g,subscribe as $,unsubscribe as y}from"../../utils/i18n.js";import*as r from"../../service/router.js";import{TableView as v}from"../../service/tableview.js";import"../../components/effwerk-table-card.js";import"../../components/effwerk-table.js";import"../../components/effwerk-filter.js";import"../../components/effwerk-page.js";import"../../components/effwerk-fieldset.js";import"../../components/effwerk-readout.js";import{TASKS as n,TASK_STATUS as u,matches as S}from"./service/demotasksdata.js";const a=g("demotasks"),d=i=>u.find(t=>t.value===i)?.label??i;class T extends m{#e=new v(this,"demotasks.tasks");static properties={route:{attribute:!1},tab:{attribute:!1},module:{attribute:!1},signal:{attribute:!1}};static styles=[b,w`
       :host {
         display: block;

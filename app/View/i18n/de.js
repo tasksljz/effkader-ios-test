@@ -27,6 +27,7 @@ export default {
   "The management panel failed to load, please reload and try again": "Das Verwaltungsfenster konnte nicht geladen werden, bitte neu laden und erneut versuchen",
   "The charts failed to load, please reload and try again": "Die Diagramme konnten nicht geladen werden, bitte neu laden und erneut versuchen",
   "Loading failed, please check the network and try again.": "Laden fehlgeschlagen, bitte Netzwerk prüfen und erneut versuchen.",
+  "Management panel": "Verwaltung",
   "Management panel – @{name}": "Verwaltung – @{name}",
   "Choose a module": "Modul wählen",
   "Choose a page": "Seite wählen",
@@ -594,4 +595,5 @@ export default {
   "__DEPRECATED__@{n} tasks processed": "@{n} Aufgaben verarbeitet",
   "__DEPRECATED__Loading failed": "Laden fehlgeschlagen",
   "__DEPRECATED__Task": "Aufgabe",
+  "Compact cards": "Kompakte Karten",
 };

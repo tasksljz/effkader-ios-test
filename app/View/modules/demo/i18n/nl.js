@@ -33,6 +33,7 @@ export default {
   "Archived": "Gearchiveerd",
   "Restored": "Hersteld",
   "Item": "Item",
+  "Item · @{code}": "Item · @{code}",
   "Someone else has changed this item.": "Iemand anders heeft dit item gewijzigd.",
   "Create": "Aanmaken",
   "Continue creating": "Nog een aanmaken",

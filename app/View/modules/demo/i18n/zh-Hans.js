@@ -33,6 +33,7 @@ export default {
   "Archived": "已归档",
   "Restored": "已恢复",
   "Item": "条目",
+  "Item · @{code}": "条目 · @{code}",
   "Someone else has changed this item.": "该条目已被他人修改。",
   "Create": "新建",
   "Continue creating": "继续新建",

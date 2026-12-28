@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 6aea9e2f3e9b2d8f */
+/*! © 2026 effwerk · build 557e71d58af8e6b8 */
 import{LitElement as n,html as i,css as s,nothing as t}from"../lit.js";import{tokens as a,resetButton as f,tooltip as l}from"./theme.js";import"./effwerk-icon.js";import{stateChanged as u}from"./utils/state.js";import{watchTip as p}from"./utils/tooltip.js";import{reducedMotion as o}from"./utils/motion.js";class c extends n{static properties={icon:{type:String},size:{type:Number},iconSize:{type:Number,attribute:"icon-size"},tone:{type:String,reflect:!0},pressed:{type:Boolean,reflect:!0},dot:{type:Boolean,reflect:!0},busy:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},label:{type:String}};static styles=[a,f,l,s`
       :host {
         display: inline-block;

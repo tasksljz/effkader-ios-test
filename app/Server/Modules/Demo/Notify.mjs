@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 6aea9e2f3e9b2d8f */
+/*! © 2026 effwerk · build 557e71d58af8e6b8 */
 var n=Object.defineProperty;var t=(o,i)=>n(o,"name",{value:i,configurable:!0});import*as m from"../../Core/Queue/Queue.mjs";import*as u from"./Commands.mjs";async function d({data:o,attempt:i,signal:e,config:r,run:a}){if(i<=r.notifyFailTimes)throw new Error(`Simulated notification failure (attempt ${i})`);e.throwIfAborted(),await a(f=>m.enqueue(()=>u.markNotified(f,o.id)))}t(d,"notify");export{d as default};
