@@ -32,6 +32,7 @@ jobs:
           [ -n "$URL" ] || { cat cf.log; exit 1; }
           for i in $(seq 1 40); do code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/" || true); [ "$code" = 200 ] && break; sleep 3; done
           echo "TUNNEL_URL=$URL (HTTP $code)"
+          echo "::notice title=线上测试地址::$URL"
           echo "### 线上测试地址：$URL" >> "$GITHUB_STEP_SUMMARY"
       - name: 保持运行
         run: |
