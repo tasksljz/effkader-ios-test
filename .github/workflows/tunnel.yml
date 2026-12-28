@@ -8,6 +8,9 @@ on:
         description: 保持多少分钟（最多 340）
         default: '340'
 
+permissions:
+  contents: write   # 把地址写进分支 tunnel-url 的 URL.txt（运行中的日志接口读不到）
+
 jobs:
   tunnel:
     if: ${{ !github.event.repository.private }}
@@ -34,6 +37,11 @@ jobs:
           echo "TUNNEL_URL=$URL (HTTP $code)"
           echo "::notice title=线上测试地址::$URL"
           echo "### 线上测试地址：$URL" >> "$GITHUB_STEP_SUMMARY"
+          until=$(date -u -d "+${{ inputs.minutes }} minutes" +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/u && cd /tmp/u && git init -q -b tunnel-url
+          printf '%s\n大约到 %s 失效（运行 %s）\n' "$URL" "$until" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > URL.txt
+          git add URL.txt && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "线上测试地址 $URL"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" tunnel-url
       - name: 保持运行
         run: |
           m=${{ inputs.minutes }}; [ "$m" -gt 340 ] && m=340
