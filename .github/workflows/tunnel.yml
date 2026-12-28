@@ -30,7 +30,7 @@ jobs:
           nohup ./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080 > cf.log 2>&1 &
           for i in $(seq 1 60); do URL=$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | grep -v '//api\.' | head -1); [ -n "$URL" ] && break; sleep 2; done
           [ -n "$URL" ] || { cat cf.log; exit 1; }
-          for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/"); [ "$code" = 200 ] && break; sleep 2; done
+          for i in $(seq 1 40); do code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/" || true); [ "$code" = 200 ] && break; sleep 3; done
           echo "TUNNEL_URL=$URL (HTTP $code)"
           echo "### 线上测试地址：$URL" >> "$GITHUB_STEP_SUMMARY"
       - name: 保持运行
