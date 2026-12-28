@@ -30,10 +30,27 @@ jobs:
         run: |
           curl -sSL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
           chmod +x cloudflared
-          nohup ./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080 > cf.log 2>&1 &
-          for i in $(seq 1 60); do URL=$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | grep -v '//api\.' | head -1); [ -n "$URL" ] && break; sleep 2; done
-          [ -n "$URL" ] || { cat cf.log; exit 1; }
-          for i in $(seq 1 40); do code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/" || true); [ "$code" = 200 ] && break; sleep 3; done
+          # 新地址刚建好时本机 DNS 可能先缓存了「查无此名」，检查时直接问 1.1.1.1、用 --resolve 连；
+          # 连不通就换 http2 协议重开（有的网络挡 QUIC 的 UDP 7844），最多 3 次
+          for try in 1 2 3; do
+            proto=quic; [ $try -gt 1 ] && proto=http2
+            pkill cloudflared || true; sleep 1
+            nohup ./cloudflared tunnel --no-autoupdate --protocol $proto --url http://127.0.0.1:8080 > cf.log 2>&1 &
+            URL=
+            for i in $(seq 1 60); do URL=$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | grep -v '//api\.' | head -1); [ -n "$URL" ] && break; sleep 2; done
+            [ -n "$URL" ] || { cat cf.log; continue; }
+            host=${URL#https://}
+            code=000
+            for i in $(seq 1 40); do
+              ip=$(dig +short @1.1.1.1 "$host" A | grep -E '^[0-9.]+$' | head -1 || true)
+              if [ -n "$ip" ]; then code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' --resolve "$host:443:$ip" "$URL/" || true); fi
+              [ "$code" = 200 ] && break; sleep 3
+            done
+            echo "try $try ($proto): $URL -> HTTP $code"
+            [ "$code" = 200 ] && break
+            echo "----- cf.log -----"; cat cf.log; echo "----- server.log -----"; tail -20 server.log
+          done
+          [ "$code" = 200 ] || exit 1
           echo "TUNNEL_URL=$URL (HTTP $code)"
           echo "::notice title=线上测试地址::$URL"
           echo "### 线上测试地址：$URL" >> "$GITHUB_STEP_SUMMARY"
@@ -45,4 +62,10 @@ jobs:
       - name: 保持运行
         run: |
           m=${{ inputs.minutes }}; [ "$m" -gt 340 ] && m=340
-          sleep $((m * 60))
+          end=$(( $(date +%s) + m * 60 ))
+          # 每 5 分钟从外面访问一次自己的地址、记进日志（取消运行后可以看）
+          URL=$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | grep -v '//api\.' | head -1)
+          while [ $(date +%s) -lt $end ]; do
+            echo "$(date -u +%H:%M) $(curl -s -m 10 -o /dev/null -w '%{http_code}' "$URL/" || true) cloudflared=$(pgrep -c cloudflared || true) node=$(pgrep -c node || true)"
+            sleep 300
+          done
