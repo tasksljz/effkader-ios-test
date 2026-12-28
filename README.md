@@ -26,3 +26,11 @@ rm -rf <本仓库>/app && cp -r dist/<version> <本仓库>/app
 ```
 
 再改 `VERSION`，提交推到 `main`。
+
+## 线上测试地址（GitHub Codespaces）
+
+仓库页面 → **Code** → **Codespaces** → **Create codespace on main**。`.devcontainer/devcontainer.json` 会装好 Node 26、自动启动 `app/Server.mjs` 并转发 8080 端口，浏览器自动打开 `https://<codespace 名>-8080.app.github.dev/`（第一次打开是初始化页面）。
+
+- 地址默认只有自己（登录 GitHub 后）能打开；要给别人用，在 **端口（Ports）** 页右键 8080 → **Port Visibility → Public**。
+- 服务的输出在 `server.log`；没起来时在终端里运行 `node app/Server.mjs`。
+- Codespace 闲置 30 分钟自动停止，重新打开会再启动服务；数据在 codespace 里的 `Data/`，删掉 codespace 就没了。

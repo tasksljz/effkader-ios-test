@@ -1,0 +1,13 @@
+{
+  // 在 GitHub Codespaces 里打开本仓库时：装 Node 26，自动启动 app/Server.mjs，转发 8080 端口（线上测试地址）
+  "name": "effkader-ios-test",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "26" }
+  },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "effKader", "onAutoForward": "openBrowser" }
+  },
+  "postStartCommand": "setsid nohup bash -lc 'node app/Server.mjs > server.log 2>&1' > /dev/null 2>&1 &"
+}
