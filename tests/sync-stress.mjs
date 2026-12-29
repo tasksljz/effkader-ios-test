@@ -101,6 +101,9 @@ async function run(mode, port) {
       }
       await sleep(1000);
     }
+    // 检查点相关的服务日志（慢、WAL 太长、出错）
+    const ck = s.log().split('\n').filter((l) => /checkpoint|slow-queue|queue-slow|stuck/.test(l));
+    console.log(`\n${mode} 检查点日志 ${ck.length} 行（前 40、后 20）：\n` + [...ck.slice(0, 40), '…', ...ck.slice(-20)].join('\n'));
     return rows;
   } finally {
     s.child.kill();
