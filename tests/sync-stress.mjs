@@ -1,13 +1,16 @@
 // 刷盘设置（PR 83）压测：同一份构建产物分别设 db.synchronous 'FULL' / 'NORMAL' 起服务，
 // 按固定速率（开环，不等上一个回来）发 Demo 的「新建条目」，量每个请求的耗时。零依赖，Linux / Windows 都能跑。
 import { spawn } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const APP = resolve(process.argv[2] ?? 'app');
-const RATES = [10, 20, 50, 100, 200];
-const SECONDS = 10;
+// 可选参数：node sync-stress.mjs app <模式,…> <速率,…> <每档秒数>；长压时每 60 秒记一行
+const MODES = (process.argv[3] ?? 'FULL,NORMAL').split(',');
+const RATES = (process.argv[4] ?? '10,20,50,100,200').split(',').map(Number);
+const SECONDS = Number(process.argv[5] ?? 10);
+const SLICE = SECONDS > 60 ? 60 : SECONDS;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function startServer(mode, port) {
@@ -22,6 +25,14 @@ async function startServer(mode, port) {
   sub("// synchronous: 'FULL',", `synchronous: '${mode}',`);
   sub('maxRequestsPerUser: 32,', 'maxRequestsPerUser: 5000,');
   writeFileSync(cfgPath, cfg);
+  // Demo 的单号每天最多 9999 个（4 位，RULES §3「单号」照设计报错）：长压一天要发十几万条，测试副本里改成 8 位
+  const dom = join(app, 'Server', 'Modules', 'Demo', 'Domain.mjs');
+  const src = readFileSync(dom, 'utf8');
+  // 压缩后常量改了名：按 `E as DM_DIGITS` 找回原名，再改 `E=4`
+  const name = /([\w$]+) as DM_DIGITS\b/.exec(src)?.[1];
+  const decl = name && new RegExp(`([,\\s;]|const )${name.replace('$', '\\$')}=4([,;])`);
+  if (!decl || !decl.test(src)) throw new Error('Demo Domain.mjs 里找不到单号位数');
+  writeFileSync(dom, src.replace(decl, `$1${name}=8$2`));
   const child = spawn(process.execPath, ['Server.mjs'], { cwd: app, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   child.stdout.on('data', (d) => { log += d; });
@@ -29,7 +40,7 @@ async function startServer(mode, port) {
   const base = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 120; i++) {
     if (child.exitCode !== null) throw new Error(`服务退出了：\n${log}`);
-    try { await fetch(base + '/'); return { base, child, work, log: () => log }; } catch { await sleep(500); }
+    try { await fetch(base + '/'); return { base, child, work, data: join(work, 'Data'), log: () => log }; } catch { await sleep(500); }
   }
   throw new Error(`服务 60 秒没起来：\n${log}`);
 }
@@ -52,23 +63,31 @@ async function run(mode, port) {
     // 先热身 20 个
     for (let i = 0; i < 20; i++) await call(s.base, '/api/v1/demo/items', { method: 'POST', cookie, body: { name: `warm ${i}`, category: 'FOOD', qty: '1' } });
     const rows = [];
+    const walMB = () => { try { return (statSync(join(s.data, 'main.db-wal')).size / 1048576).toFixed(1); } catch { return '0'; } };
     for (const rate of RATES) {
-      const ms = []; let bad = 0; const codes = {};
-      const total = rate * SECONDS; const gap = 1000 / rate; const t0 = performance.now();
-      const pending = [];
-      for (let i = 0; i < total; i++) {
-        const due = t0 + i * gap; const wait = due - performance.now();
-        if (wait > 0) await sleep(wait);
-        const start = performance.now();
-        pending.push(call(s.base, '/api/v1/demo/items', { method: 'POST', cookie, body: { name: `r${rate}-${i}`, category: 'FOOD', qty: '1' } })
-          .then((x) => { ms.push(performance.now() - start); if (x.status !== 200) { bad++; codes[x.status] = (codes[x.status] ?? 0) + 1; } })
-          .catch((e) => { bad++; codes[e.code ?? e.message] = (codes[e.code ?? e.message] ?? 0) + 1; }));
+      for (let slice = 0; slice < SECONDS / SLICE; slice++) {
+        const ms = []; let bad = 0; const codes = {};
+        const total = rate * SLICE; const gap = 1000 / rate; const t0 = performance.now();
+        const pending = [];
+        let walMax = 0;
+        const sampler = setInterval(() => { walMax = Math.max(walMax, Number(walMB())); }, 1000);
+        for (let i = 0; i < total; i++) {
+          const due = t0 + i * gap; const wait = due - performance.now();
+          if (wait > 0) await sleep(wait);
+          const start = performance.now();
+          pending.push(call(s.base, '/api/v1/demo/items', { method: 'POST', cookie, body: { name: `r${rate}-${slice}-${i}`, category: 'FOOD', qty: '1' } })
+            .then((x) => { ms.push(performance.now() - start); if (x.status !== 200) { bad++; codes[x.status] = (codes[x.status] ?? 0) + 1; } })
+            .catch((e) => { bad++; codes[e.code ?? e.message] = (codes[e.code ?? e.message] ?? 0) + 1; }));
+        }
+        await Promise.all(pending);
+        clearInterval(sampler);
+        const wall = (performance.now() - t0) / 1000;
+        ms.sort((a, b) => a - b);
+        const q = (p) => ms.length ? (ms[Math.min(ms.length - 1, Math.floor(ms.length * p))] / 1000).toFixed(3) : '-';
+        const row = { mode, rate, minute: SECONDS > 60 ? slice + 1 : '-', sent: total, failed: bad, codes: JSON.stringify(codes), achieved: (total / wall).toFixed(1), p50: q(0.5), p95: q(0.95), p99: q(0.99), max: q(1), walMaxMB: walMax, walEndMB: walMB() };
+        rows.push(row);
+        if (SECONDS > 60) console.log(JSON.stringify(row));
       }
-      await Promise.all(pending);
-      const wall = (performance.now() - t0) / 1000;
-      ms.sort((a, b) => a - b);
-      const q = (p) => ms.length ? (ms[Math.min(ms.length - 1, Math.floor(ms.length * p))] / 1000).toFixed(3) : '-';
-      rows.push({ mode, rate, sent: total, failed: bad, codes: JSON.stringify(codes), achieved: (total / wall).toFixed(1), p50: q(0.5), p95: q(0.95), p99: q(0.99), max: q(1) });
       await sleep(1000);
     }
     return rows;
@@ -80,6 +99,6 @@ async function run(mode, port) {
 }
 
 const all = [];
-for (const [i, mode] of ['FULL', 'NORMAL'].entries()) all.push(...await run(mode, 18080 + i));
+for (const [i, mode] of MODES.entries()) all.push(...await run(mode, 18080 + i));
 console.log(`\n平台 ${process.platform}，Node ${process.version}，每档 ${SECONDS} 秒（耗时单位：秒）`);
 console.table(all);

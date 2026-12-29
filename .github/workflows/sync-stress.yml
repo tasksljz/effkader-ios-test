@@ -22,3 +22,14 @@ jobs:
         run: node tests/bench-sync.mjs
       - name: 本系统压测
         run: node tests/sync-stress.mjs app
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: NORMAL 200/s 连续 60 分钟（约 72 万次提交）
+        run: node tests/sync-stress.mjs app NORMAL 200 3600
