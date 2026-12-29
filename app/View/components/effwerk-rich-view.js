@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
+/*! © 2026 effwerk · build d87327b947dd0495 */
 import{LitElement as s,html as l,css as f}from"../lit.js";import{tokens as d,richMarks as c}from"./theme.js";import{stateChanged as p}from"./utils/state.js";import{T as i,subscribe as u,unsubscribe as w,locale as h,region as b}from"./utils/i18n.js";import{docToFragment as g,normalizeDoc as m}from"./utils/richText.js";import"./effwerk-icon.js";import"./effwerk-scroll.js";import"./effwerk-select.js";const n="effwerk-rich-view-width",k=["","1280","1024","768","390","320"],v=o=>{const e=(r,t)=>new Intl.NumberFormat(b()??h(),{maximumFractionDigits:t}).format(r);return o<1024?e(o,0)+" B":o<1024*1024?e(o/1024,1)+" KB":e(o/1024/1024,1)+" MB"};function x(){try{const o=localStorage.getItem(n)??"";return k.includes(o)?o:""}catch{return""}}class y extends s{static properties={value:{attribute:!1},imageUrl:{attribute:!1},fileUrl:{attribute:!1},emptyText:{type:String,attribute:"empty-text"},preview:{type:Boolean,reflect:!0},tokens:{attribute:!1},todo:{type:Boolean}};static styles=[d,f`
       :host {
         display: block;

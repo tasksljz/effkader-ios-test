@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
+/*! © 2026 effwerk · build d87327b947dd0495 */
 import{LitElement as r,css as o,html as c}from"../../lit.js";import{tokens as n}from"../../components/theme.js";import{source as d,subscribe as u,unsubscribe as m}from"../../utils/i18n.js";import{displayMoney as f}from"../../utils/money.js";import*as a from"../../service/router.js";import{TableView as p}from"../../service/tableview.js";import"../../components/effwerk-table-card.js";import"../../components/effwerk-table.js";import"../../components/effwerk-filter.js";const t=d("democustb"),b=Object.freeze([{id:"B-2026-0215",day:"2026-11-20",paid:!1,cent:564020},{id:"B-2026-0203",day:"2026-11-06",paid:!0,cent:199e4}]);class h extends r{#e=new p(this,"democustb.bills");static properties={route:{attribute:!1},tab:{attribute:!1},module:{attribute:!1},signal:{attribute:!1}};static styles=[n,o`
       :host {
         display: block;

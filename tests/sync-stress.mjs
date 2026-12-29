@@ -1,13 +1,14 @@
-// 刷盘设置（PR 83）压测：同一份构建产物分别设 db.synchronous 'FULL' / 'NORMAL' 起服务，
+// 刷盘（PR 83）压测：每个「模式」是一份构建产物的目录（app = 合并提交 0.2.291，app-seq = 逐次提交 0.2.289），
+// 写 FULL / NORMAL 时用 app 并设 db.synchronous（只有 0.2.290 有这一项）；
 // 按固定速率（开环，不等上一个回来）发 Demo 的「新建条目」，量每个请求的耗时。零依赖，Linux / Windows 都能跑。
 import { spawn, execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const APP = resolve(process.argv[2] ?? 'app');
 // 可选参数：node sync-stress.mjs app <模式,…> <速率,…> <每档秒数>；长压时每 60 秒记一行
-const MODES = (process.argv[3] ?? 'FULL,NORMAL').split(',');
+const MODES = (process.argv[3] ?? 'app-seq,app').split(',');
 const RATES = (process.argv[4] ?? '10,20,50,100,200').split(',').map(Number);
 const SECONDS = Number(process.argv[5] ?? 10);
 const SLICE = SECONDS > 60 ? 60 : SECONDS;
@@ -16,13 +17,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function startServer(mode, port) {
   const work = mkdtempSync(join(tmpdir(), `sync-${mode}-`));
   const app = join(work, 'app');
-  cpSync(APP, app, { recursive: true });
+  const dir = ['FULL', 'NORMAL'].includes(mode) ? APP : resolve(mode);
+  if (!existsSync(dir)) throw new Error(`没有 ${dir}`);
+  cpSync(dir, app, { recursive: true });
   const cfgPath = join(app, 'Config.mjs');
   let cfg = readFileSync(cfgPath, 'utf8');
   const sub = (from, to) => { if (!cfg.includes(from)) throw new Error(`Config.mjs 里找不到 ${from}`); cfg = cfg.replace(from, to); };
   sub('port: 8080,', `port: ${port},`);
   sub('dataDir: null,', `dataDir: ${JSON.stringify(join(work, 'Data'))},`);
-  sub("// synchronous: 'FULL',", `synchronous: '${mode}',`);
+  if (['FULL', 'NORMAL'].includes(mode)) sub("// synchronous: 'FULL',", `synchronous: '${mode}',`);
   sub('maxRequestsPerUser: 32,', 'maxRequestsPerUser: 5000,');
   writeFileSync(cfgPath, cfg);
   // Demo 的单号每天最多 9999 个（4 位，RULES §3「单号」照设计报错）：长压一天要发十几万条，测试副本里改成 8 位

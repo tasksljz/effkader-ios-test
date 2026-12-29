@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
+/*! © 2026 effwerk · build d87327b947dd0495 */
 import{LitElement as o,css as n,html as l,nothing as m}from"../../../lit.js";import{source as h}from"../../../utils/i18n.js";import*as s from"../../../service/router.js";import*as u from"../../../service/session.js";import*as d from"../../../service/toast.js";import"./demo-item-detail.js";const c=h("demo"),r=t=>/^[1-9][0-9]{0,15}$/.test(t??"")||t==="new"&&u.can("demo.create");class p extends o{static properties={base:{attribute:!1},route:{attribute:!1},level:{attribute:!1},layer:{attribute:!1}};static styles=n`
     :host {
       display: contents;

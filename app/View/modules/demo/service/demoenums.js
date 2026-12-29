@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
+/*! © 2026 effwerk · build d87327b947dd0495 */
 import{source as t}from"../../../utils/i18n.js";const e=t("demo"),A=Object.freeze({FOOD:"FOOD",TOOL:"TOOL",OTHER:"OTHER"}),r=Object.freeze({DRAFT:"DRAFT",ACTIVE:"ACTIVE",ARCHIVED:"ARCHIVED"}),E=Object.freeze({RUNNING:"RUNNING",DONE:"DONE",FAILED:"FAILED"}),c=Object.freeze({FOOD:()=>e("Food"),TOOL:()=>e("Tool"),OTHER:()=>e("Other")}),D=Object.freeze({DRAFT:()=>e("Draft"),ACTIVE:()=>e("Approved"),ARCHIVED:()=>e("Archived")}),R=(o,O)=>Object.hasOwn(o,O??"")?o[O]():String(O??"");export{A as CATEGORY,c as CATEGORY_LABEL,r as STATUS,D as STATUS_LABEL,E as SUMMARY_STATUS,R as label};

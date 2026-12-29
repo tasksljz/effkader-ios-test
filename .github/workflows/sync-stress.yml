@@ -1,4 +1,4 @@
-# effKader PR 83（刷盘设置）：构建产物在 Linux / Windows 上压测 FULL 与 NORMAL
+# effKader PR 83：刷盘固定 FULL，构建产物在 Linux / Windows 上对比逐次提交（app-seq，0.2.289）与合并提交（app，0.2.291）
 name: sync-stress
 on:
   push:
@@ -21,14 +21,14 @@ jobs:
       - name: 裸提交测速
         run: node tests/bench-sync.mjs
       - name: 本系统压测
-        run: node tests/sync-stress.mjs app
+        run: node tests/sync-stress.mjs app app-seq,app 10,20,50,100,200,400
   soak:
     if: ${{ !github.event.repository.private }}
     strategy:
       fail-fast: false
       matrix:
-        # NORMAL 压满 200/s；FULL 用它在这台机器上撑得住的 50/s 作对照
-        case: ['NORMAL 200', 'FULL 50']
+        # 合并提交压满 200/s，连续 60 分钟
+        case: ['app 200']
     runs-on: windows-latest
     timeout-minutes: 90
     steps:

@@ -1,4 +1,4 @@
-/*! build 97ca2a2a2f97f7c6 */
+/*! build d87327b947dd0495 */
 // 条码识别器（组件库修订 183、302，由 scripts/build-barcode.mjs 生成，不手改）：zxing-cpp 的 WebAssembly，经 zxing-wasm 3.1.5 的 reader 版。
 // 这个文件是 JS 胶水，WASM 是旁边的 barcode.wasm（ready() 时才取，之后走浏览器缓存）。只给 effwerk-scan-input 的摄像头取景框用
 // （effwerk-scan-button 经它的 ScanCamera），浏览器没有自带的 BarcodeDetector 或它不认要扫的格式时才按需 import()。
