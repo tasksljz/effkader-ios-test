@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as m,html as h,css as y,nothing as x}from"../lit.js";import{tokens as v,resetButton as S,trimLine as R}from"./theme.js";import{toggleRows as w}from"./utils/selection.js";import{composedContains as g,deepActiveElement as C}from"./utils/focus.js";import"./effwerk-scroll.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import"./effwerk-legend.js";import{T as p,subscribe as F,unsubscribe as T}from"./utils/i18n.js";import{layoutScale as n}from"./utils/motion.js";class u extends m{static styles=[v,S,y`
       /* 卡片本身就是宿主（同 effwerk-tabs 那条白底卡片）：白底 + 1px #DDDDDD + 圆角 3 + 内边距 14。
          宽度由外面给 —— 铺满页签组件那一栏（窄屏跟着收，320 的屏上是 280）。
@@ -30,7 +30,7 @@ import{LitElement as m,html as h,css as y,nothing as x}from"../lit.js";import{to
          宿主就是那个框（描边画在宿主上），组名只能绝对定位到框外：底边贴着框的外沿（100% 是内边距框，再加 1 的描边），
          effwerk-legend 自己的下外边距 6 就是到框的距离；占的高度由宿主的上外边距让出来（#watchLabel 量了写进变量）。 */
       :host([label]:not([label=''])) {
-        margin-top: var(--table-card-label-space, 17px); /* 量到之前的占位：15 号字按 cap 裁约 11 + 到框 6 */
+        margin-top: var(--table-card-label-space, 16px); /* 量到之前的占位：14 号字按 cap 裁约 10 + 到框 6 */
       }
       .label {
         position: absolute;

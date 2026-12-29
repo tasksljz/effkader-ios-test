@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as u,html as n,css as y}from"../lit.js";import{tokens as p,resetButton as m,trimTextBox as g}from"./theme.js";import{isoOf as h,monthGrid as b,partsOf as o,todayIso as k,weekdays as w,yearFirst as x}from"./utils/calendar.js";import{stateChanged as l}from"./utils/state.js";import"./effwerk-select.js";import{T as d,subscribe as v,unsubscribe as $}from"./utils/i18n.js";class S extends u{static properties={value:{type:String},pastYears:{type:Number,attribute:"past-years"},futureYears:{type:Number,attribute:"future-years"},today:{type:String},min:{type:String},max:{type:String}};static styles=[p,m,y`
       :host {
         display: block;

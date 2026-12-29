@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as t,css as s,html as i}from"../../../../lit.js";import{tokens as l}from"../../../../components/theme.js";import"../../../../components/effwerk-select.js";class a extends t{static properties={label:{type:String},options:{attribute:!1},value:{type:String}};static styles=[l,s`
       /* 一行只有它一个元素：按内容宽、靠左（RULES §4 版式第 9 条「自动宽度」）；fieldset 会把宿主排成 subgrid，justify-self 让它不铺满 */
       :host {

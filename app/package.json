@@ -1,6 +1,6 @@
 {
   "type": "module",
-  "version": "0.2.283",
+  "version": "0.2.290",
   "engines": {
     "node": ">=26"
   },
@@ -8,17 +8,17 @@
     "start": "node Server/Main.mjs"
   },
   "framework": {
-    "effkader": "0.2.283",
+    "effkader": "0.2.290",
     "extensions": [],
     "solution": null,
     "source": true
   },
   "build": {
     "git": {
-      "commit": "a8caf4f60deb49e24a7e6b687af72bd61ec29b04",
+      "commit": "5f7a19eb796550e61b29982ee30930a80d2011c3",
       "dirty": false
     },
-    "builtAt": "2026-12-28T18:30:53.109Z",
-    "id": "557e71d58af8e6b8"
+    "builtAt": "2026-12-29T20:49:28.905Z",
+    "id": "97ca2a2a2f97f7c6"
   }
 }

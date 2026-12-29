@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as s,html as t,css as n}from"../../lit.js";import{tokens as i}from"../../components/theme.js";import"../../components/effwerk-icon.js";import*as o from"../../service/session.js";import{T as e,subscribe as a,unsubscribe as r}from"../../utils/i18n.js";class c extends s{static styles=[i,n`
       :host {
         display: flex;

@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 var m=Object.defineProperty;var e=(r,t)=>m(r,"name",{value:t,configurable:!0});import*as o from"../../Core/Files.mjs";var f=e(r=>o.retryThumb(r),"default");export{f as default};

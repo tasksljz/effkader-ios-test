@@ -1,12 +1,12 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as e,html as t,css as s}from"../lit.js";import{tokens as n,trimTextBox as o}from"./theme.js";class r extends e{static styles=[n,s`
       :host {
         display: block;
         margin-bottom: 6px;
         color: var(--effwerk-text);
         font-family: var(--effwerk-font);
-        font-size: 15px;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 400;
         line-height: 1;
       }
       .text {
@@ -15,6 +15,5 @@ import{LitElement as e,html as t,css as s}from"../lit.js";import{tokens as n,tri
       .note {
         margin-inline-start: 10px;
         color: var(--effwerk-text-label);
-        font-weight: 400;
       }
     `];static properties={note:{type:String}};constructor(){super(),this.note=""}render(){return t`<span class="text"><slot></slot>${this.note?t`<wbr /><span class="note">${this.note}</span>`:""}</span>`}}customElements.get("effwerk-legend")||customElements.define("effwerk-legend",r);export{r as EffwerkLegend};

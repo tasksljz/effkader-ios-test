@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as r,html as t,css as i,nothing as n}from"../lit.js";import{tokens as l,resetButton as s,tooltip as f}from"./theme.js";import"./effwerk-icon.js";import{watchTip as a}from"./utils/tooltip.js";class c extends r{static properties={icon:{type:String},color:{type:String,reflect:!0},size:{type:Number},iconSize:{type:Number,attribute:"icon-size"},disabled:{type:Boolean,reflect:!0},label:{type:String}};static styles=[l,s,f,i`
       :host {
         display: inline-block;

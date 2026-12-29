@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as l,html as i,css as a,nothing as o,repeat as d}from"../lit.js";import{tokens as c,skeleton as p}from"./theme.js";import{T as n,subscribe as f,unsubscribe as u}from"./utils/i18n.js";const h=[60,45,70];class b extends l{static properties={items:{attribute:!1},emptyText:{type:String,attribute:"empty-text"},busy:{type:Boolean,reflect:!0}};static styles=[c,p,a`
       :host {
         display: block;

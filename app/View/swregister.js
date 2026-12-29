@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 globalThis.navigator?.serviceWorker?.register("/sw.js",{scope:"/"}).catch(()=>{});

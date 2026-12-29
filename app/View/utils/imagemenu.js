@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 let n=!1;function a(t){const e=t.composedPath?.()[0]??t.target;return e instanceof HTMLImageElement&&!e.hasAttribute("data-image-menu")}function r(t){a(t)&&t.preventDefault()}function u(t){a(t)&&t.composedPath()[0].getAttribute("draggable")!=="true"&&t.preventDefault()}function o(){n||(n=!0,document.addEventListener("contextmenu",r,!0),document.addEventListener("dragstart",u,!0))}export{o as blockImageMenu};

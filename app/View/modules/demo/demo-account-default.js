@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as a,css as l,html as n,nothing as c}from"../../lit.js";import{tokens as h}from"../../components/theme.js";import{stateChanged as r}from"../../utils/state.js";import{Lifetime as f}from"../../utils/lifetime.js";import{source as u,subscribe as d,unsubscribe as m}from"../../utils/i18n.js";import*as o from"../../service/api.js";import{CATEGORY_LABEL as p,label as g}from"./service/demoenums.js";import{categoriesInOrder as y}from"./service/demooptions.js";import"../../components/effwerk-page.js";import"../../components/effwerk-form.js";import"../../components/effwerk-fieldset.js";import"../../components/effwerk-select.js";const i=u("demo");class b extends a{static properties={userId:{attribute:!1},account:{attribute:!1}};static styles=[h,l`
       :host {
         display: contents;

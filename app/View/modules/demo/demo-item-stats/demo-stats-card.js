@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as l,css as c,html as i,nothing as a}from"../../../lit.js";import{tokens as d}from"../../../components/theme.js";import{source as p,subscribe as f,unsubscribe as m}from"../../../utils/i18n.js";import{statsListCell as r,STATS_COLUMNS as u}from"../service/demoschema.js";const x=p("demo"),e=s=>u.find(t=>t.key===s);class g extends l{static properties={row:{attribute:!1},seesPrice:{attribute:!1}};static styles=[d,c`
       :host {
         display: flex;

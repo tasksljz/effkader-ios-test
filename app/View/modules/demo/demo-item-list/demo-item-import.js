@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 557e71d58af8e6b8 */
+/*! © 2026 effwerk · build 97ca2a2a2f97f7c6 */
 import{LitElement as p,css as u,html as o,nothing as a}from"../../../lit.js";import{tokens as m}from"../../../components/theme.js";import{stateChanged as r}from"../../../utils/state.js";import{source as c,subscribe as g,unsubscribe as b}from"../../../utils/i18n.js";import*as l from"../../../service/api.js";import{TableView as k}from"../../../service/tableview.js";import*as w from"../../../service/router.js";import*as h from"./demoitemapi.js";import"../../../components/effwerk-page.js";import"../../../components/effwerk-form.js";import"../../../components/effwerk-upload.js";import"../../../components/effwerk-table.js";import"../../../components/effwerk-table-card.js";import"../../../components/effwerk-button.js";const s=c("demo"),$=5,y=[{key:"line",get label(){return s("Row")},width:"100px",align:"end"},{key:"field",get label(){return s("Field")},width:"140px"},{key:"message",get label(){return s("Message")},width:"1fr"}];class x extends p{static properties={};static styles=[m,u`
       :host {
         display: contents;
