@@ -3,6 +3,7 @@ name: sync-stress
 on:
   push:
     branches: [claude/project-thread-8vyf0w]
+    paths: [tests/sync-stress.mjs, tests/bench-sync.mjs]
   workflow_dispatch:
 jobs:
   stress:
