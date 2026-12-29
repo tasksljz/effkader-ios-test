@@ -24,6 +24,11 @@ jobs:
         run: node tests/sync-stress.mjs app
   soak:
     if: ${{ !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # NORMAL 压满 200/s；FULL 用它在这台机器上撑得住的 50/s 作对照
+        case: ['NORMAL 200', 'FULL 50']
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -31,5 +36,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
-      - name: NORMAL 200/s 连续 60 分钟（约 72 万次提交）
-        run: node tests/sync-stress.mjs app NORMAL 200 3600
+      - name: 连续 60 分钟，每分钟记耗时、失败、WAL 和进程内存
+        shell: bash
+        run: node tests/sync-stress.mjs app ${{ matrix.case }} 3600

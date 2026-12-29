@@ -1,6 +1,6 @@
 // 刷盘设置（PR 83）压测：同一份构建产物分别设 db.synchronous 'FULL' / 'NORMAL' 起服务，
 // 按固定速率（开环，不等上一个回来）发 Demo 的「新建条目」，量每个请求的耗时。零依赖，Linux / Windows 都能跑。
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -63,6 +63,14 @@ async function run(mode, port) {
     // 先热身 20 个
     for (let i = 0; i < 20; i++) await call(s.base, '/api/v1/demo/items', { method: 'POST', cookie, body: { name: `warm ${i}`, category: 'FOOD', qty: '1' } });
     const rows = [];
+    // 服务进程的常驻内存（MB）：Linux 读 /proc，Windows 问 PowerShell
+    const rssMB = () => {
+      try {
+        if (process.platform === 'linux') return Math.round(Number(/VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${s.child.pid}/status`, 'utf8'))[1]) / 1024);
+        if (process.platform === 'win32') return Math.round(Number(execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${s.child.pid}).WorkingSet64`]).toString().trim()) / 1048576);
+      } catch {}
+      return null;
+    };
     const walMB = () => { try { return (statSync(join(s.data, 'main.db-wal')).size / 1048576).toFixed(1); } catch { return '0'; } };
     for (const rate of RATES) {
       for (let slice = 0; slice < SECONDS / SLICE; slice++) {
@@ -84,7 +92,7 @@ async function run(mode, port) {
         const wall = (performance.now() - t0) / 1000;
         ms.sort((a, b) => a - b);
         const q = (p) => ms.length ? (ms[Math.min(ms.length - 1, Math.floor(ms.length * p))] / 1000).toFixed(3) : '-';
-        const row = { mode, rate, minute: SECONDS > 60 ? slice + 1 : '-', sent: total, failed: bad, codes: JSON.stringify(codes), achieved: (total / wall).toFixed(1), p50: q(0.5), p95: q(0.95), p99: q(0.99), max: q(1), walMaxMB: walMax, walEndMB: walMB() };
+        const row = { mode, rate, minute: SECONDS > 60 ? slice + 1 : '-', sent: total, failed: bad, codes: JSON.stringify(codes), achieved: (total / wall).toFixed(1), p50: q(0.5), p95: q(0.95), p99: q(0.99), max: q(1), walMaxMB: walMax, walEndMB: walMB(), rssMB: rssMB() };
         rows.push(row);
         if (SECONDS > 60) console.log(JSON.stringify(row));
       }
