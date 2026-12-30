@@ -1,0 +1,20 @@
+# 原型「刷盘线程」（app5：NORMAL 提交 + 专门一个线程刷盘，刷完才回成功）诊断长跑，对照 soak10/11（0.2.295）
+name: soak13
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/soak13.yml]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 连续 60 分钟诊断（app5 原型，每秒 400 个）
+        shell: bash
+        run: node tests/soak-diag.mjs app5 app5 400 3600
