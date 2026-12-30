@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
-        rate: [200, 400]
+        os: [windows-latest]
+        rate: [100, 200, 400]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -20,4 +20,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
-      - run: node tests/ckpt-exp.mjs auto,assist,cur ${{ matrix.rate }} 300
+      - run: node tests/ckpt-exp.mjs gate,auto,cur ${{ matrix.rate }} 300
