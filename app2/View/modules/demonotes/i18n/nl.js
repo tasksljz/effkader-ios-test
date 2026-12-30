@@ -1,0 +1,25 @@
+// nl：语言包（docs/I18N.md §4）：只放旁边这些代码自己的文案，通用词落到框架包 / Core 包。
+// 由 dev/tools/lang-sync.mjs 维护：新键值为空串（等着翻译），源码里不再用的键加 __DEPRECATED__ 前缀保留。
+export default {
+  "All categories": "Alle categorieën",
+  "Notes": "Notities",
+  "Title": "Titel",
+  "Date": "Datum",
+  "No matching notes": "Geen overeenkomende notities",
+  "View item": "Item bekijken",
+  "Meeting": "Vergadering",
+  "Idea": "Idee",
+  "Reference": "Naslag",
+  "Weekly team meeting": "Wekelijks teamoverleg",
+  "The delivery dates for December were agreed. The next meeting is on Friday.": "De leverdata voor december zijn afgesproken. Het volgende overleg is op vrijdag.",
+  "Shorter picking routes": "Kortere orderpickroutes",
+  "Fast-moving items could be stored closer to the packing area.": "Snellopers kunnen dichter bij de inpakruimte worden opgeslagen.",
+  "Opening hours of the warehouse": "Openingstijden van het magazijn",
+  "Monday to Friday from 07:00 to 17:00, Saturday by appointment.": "Maandag tot en met vrijdag van 07:00 tot 17:00, zaterdag op afspraak.",
+  "Supplier review": "Leveranciersbeoordeling",
+  "Two suppliers missed the agreed delivery time in October.": "Twee leveranciers haalden in oktober de afgesproken levertijd niet.",
+  "Labels with QR codes": "Etiketten met QR-codes",
+  "Shelf labels with QR codes would speed up the stock count.": "Schapetiketten met QR-codes zouden de voorraadtelling versnellen.",
+  "Contact persons at the carrier": "Contactpersonen bij de vervoerder",
+  "Questions about shipments go to the customer service of the carrier.": "Vragen over zendingen gaan naar de klantenservice van de vervoerder.",
+};

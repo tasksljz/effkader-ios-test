@@ -1,0 +1,25 @@
+// de：语言包（docs/I18N.md §4）：只放旁边这些代码自己的文案，通用词落到框架包 / Core 包。
+// 由 dev/tools/lang-sync.mjs 维护：新键值为空串（等着翻译），源码里不再用的键加 __DEPRECATED__ 前缀保留。
+export default {
+  "All categories": "Alle Kategorien",
+  "Notes": "Notizen",
+  "Title": "Titel",
+  "Date": "Datum",
+  "No matching notes": "Keine passenden Notizen",
+  "View item": "Eintrag anzeigen",
+  "Meeting": "Besprechung",
+  "Idea": "Idee",
+  "Reference": "Nachschlagen",
+  "Weekly team meeting": "Wöchentliche Teambesprechung",
+  "The delivery dates for December were agreed. The next meeting is on Friday.": "Die Liefertermine für Dezember wurden vereinbart. Die nächste Besprechung ist am Freitag.",
+  "Shorter picking routes": "Kürzere Kommissionierwege",
+  "Fast-moving items could be stored closer to the packing area.": "Schnelldreher könnten näher am Packbereich gelagert werden.",
+  "Opening hours of the warehouse": "Öffnungszeiten des Lagers",
+  "Monday to Friday from 07:00 to 17:00, Saturday by appointment.": "Montag bis Freitag von 07:00 bis 17:00 Uhr, Samstag nach Vereinbarung.",
+  "Supplier review": "Lieferantenbewertung",
+  "Two suppliers missed the agreed delivery time in October.": "Zwei Lieferanten haben im Oktober die vereinbarte Lieferzeit nicht eingehalten.",
+  "Labels with QR codes": "Etiketten mit QR-Codes",
+  "Shelf labels with QR codes would speed up the stock count.": "Regaletiketten mit QR-Codes würden die Inventur beschleunigen.",
+  "Contact persons at the carrier": "Ansprechpartner beim Spediteur",
+  "Questions about shipments go to the customer service of the carrier.": "Fragen zu Sendungen gehen an den Kundendienst des Spediteurs.",
+};

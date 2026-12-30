@@ -1,0 +1,20 @@
+# effKader PR 83：复查后的 0.2.292（48d921a，final 带编号、关机不停、queue-slow 限频）在另一台 Windows 上连续 120 分钟
+name: soak2
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [app2/**, .github/workflows/soak2.yml]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 连续 120 分钟（app2 = 48d921a），每分钟记耗时、失败、WAL 和进程内存
+        shell: bash
+        run: node tests/sync-stress.mjs app2 app2 200 7200
