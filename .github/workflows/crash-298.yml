@@ -1,0 +1,24 @@
+# 0.2.298（app8）的破坏性验证：持续写入时随机强杀，核对回了成功的不丢、不重复、不写一半
+name: crash-298
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/crash-298.yml]
+  workflow_dispatch:
+jobs:
+  crash:
+    if: ${{ !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        rate: [300, 1000]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 强杀 40 轮
+        run: node tests/crash-verify.mjs app8 40 ${{ matrix.rate }}
