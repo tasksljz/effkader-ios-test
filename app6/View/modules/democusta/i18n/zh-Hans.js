@@ -1,0 +1,11 @@
+// zh-Hans：语言包（docs/I18N.md §4）：只放旁边这些代码自己的文案，通用词落到框架包 / Core 包。
+// 由 dev/tools/lang-sync.mjs 维护：新键值为空串（等着翻译），源码里不再用的键加 __DEPRECATED__ 前缀保留。
+export default {
+  "Bills": "账单",
+  "Bill number": "账单号",
+  "Date": "日期",
+  "Amount": "金额",
+  "Paid": "已付款",
+  "Unpaid": "未付款",
+  "No matching bills": "没有符合条件的账单",
+};

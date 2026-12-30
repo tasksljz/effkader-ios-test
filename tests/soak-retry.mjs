@@ -3,6 +3,7 @@
 // 写 FULL / NORMAL 时用 app 并设 db.synchronous（只有 0.2.290 有这一项）；
 // 按固定速率（开环，不等上一个回来）发 Demo 的「新建条目」，量每个请求的耗时。零依赖，Linux / Windows 都能跑。
 import { randomUUID } from 'node:crypto';
+import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { spawn, execFileSync } from 'node:child_process';
 import { Worker } from 'node:worker_threads';
@@ -64,11 +65,29 @@ async function startServer(mode, port) {
   throw new Error(`服务 60 秒没起来：\n${log}`);
 }
 
+// 第 6 个参数给了数字：改用 node:http 的长连接，最多这么多条连接（像固定数量的设备，各自一条长连接），多出来的请求在客户端排队
+const SOCKETS = Number(process.argv[6] ?? 0);
+const agent = SOCKETS ? new http.Agent({ keepAlive: true, maxSockets: SOCKETS }) : null;
+function httpCall(base, path, { method, headers, body }) {
+  return new Promise((resolve, reject) => {
+    const req = http.request(base + path, { method, headers, agent, timeout: 60_000 }, (res) => {
+      let text = ''; res.setEncoding('utf8'); res.on('data', (d) => (text += d));
+      res.on('end', () => resolve({ status: res.statusCode, headers: { getSetCookie: () => [].concat(res.headers['set-cookie'] ?? []) }, text }));
+      res.on('error', reject);
+    });
+    req.on('timeout', () => req.destroy(Object.assign(new Error('timeout'), { code: 'TIMEOUT' })));
+    req.on('error', reject);
+    if (body) req.write(body);
+    req.end();
+  });
+}
+
 async function call(base, path, { method = 'GET', body, cookie, key } = {}) {
   const h = { 'Content-Type': 'application/json' };
   if (key) h['Idempotency-Key'] = key;
   if (method !== 'GET') h['X-System-Request'] = '1';
   if (cookie) h.Cookie = cookie;
+  if (agent) return httpCall(base, path, { method, headers: h, body: body && JSON.stringify(body) });
   const res = await fetch(base + path, { method, headers: h, body: body && JSON.stringify(body) });
   const text = await res.text();
   return { status: res.status, headers: res.headers, text };
@@ -130,7 +149,7 @@ async function run(mode, port) {
               } catch (e) { why = e.cause?.code ?? e.code ?? e.message; }
               codes[why] = (codes[why] ?? 0) + 1;
               if (performance.now() - start > 120_000) { bad++; codes['gave up'] = (codes['gave up'] ?? 0) + 1; return; }
-              await sleep(delay); delay = Math.min(4000, delay * 2);
+              await sleep(delay * (0.5 + Math.random())); delay = Math.min(4000, delay * 2);
             }
             ms.push(performance.now() - start);
             if (tries > 1) { retried++; maxTries = Math.max(maxTries, tries); }

@@ -1,0 +1,20 @@
+# 0.2.296（WAL 超过 64 MB 停到写回完）带重试长跑，客户端一请求一连接（对照 soak14）
+name: soak18
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/soak18.yml]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 连续 60 分钟（app6，每秒 200 个，带键重试，最后核对写全）
+        shell: bash
+        run: node tests/soak-retry.mjs app6 app6 200 3600 
