@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 var e={key:"democusta",label:"C1001",sublabel:"Acme Trading GmbH",order:161,parent:"democustomers",permGroup:{key:"democust",label:"Customers"},perms:{"democusta.view":{label:"View bills"},"democusta.edit":{label:"Edit bills",requires:["democusta.view"]}},tabs:[{key:"main",label:"Bills",path:"/democusta",perm:"democusta.view",entry:"modules/democusta/democusta-main.js"}]};export{e as default};

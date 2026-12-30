@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 var c=Object.defineProperty;var t=(e,a)=>c(e,"name",{value:a,configurable:!0});import{CATEGORY_LABEL as d,STATUS_LABEL as g,pickText as p}from"./Domain.mjs";const i=t(e=>String(e??"").replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[a]),"esc"),b=`
   @page { size: A4; margin: 12mm 10mm }
   body { margin: 0; font: 14px/1.5 "PingFang SC", "Helvetica Neue", Arial, "Microsoft YaHei UI", sans-serif; color: #444 }

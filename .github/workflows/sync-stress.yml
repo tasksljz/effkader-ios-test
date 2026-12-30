@@ -1,9 +1,9 @@
-# effKader PR 83：刷盘固定 FULL，构建产物在 Linux / Windows 上对比逐次提交（app-seq，0.2.289）与合并提交（app，0.2.291）
+# effKader PR 83：刷盘固定 FULL，构建产物在 Linux / Windows 上对比逐次提交（app-seq，0.2.289）与合并提交（app，0.2.292：WAL 太长时写队列停一下）
 name: sync-stress
 on:
   push:
     branches: [claude/project-thread-8vyf0w]
-    paths: [tests/sync-stress.mjs, tests/bench-sync.mjs]
+    paths: [tests/sync-stress.mjs, tests/bench-sync.mjs, VERSION]
   workflow_dispatch:
 jobs:
   stress:

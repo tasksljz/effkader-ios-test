@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 import{LitElement as o,html as a,css as s,nothing as l}from"../lit.js";import{tokens as n,resetButton as c,trimLine as d,fieldLabel as f}from"./theme.js";import{FormControl as h}from"./utils/formControl.js";class p extends h(o){static properties={label:{type:String},fit:{type:Boolean,reflect:!0},labelSpace:{type:Boolean,reflect:!0,attribute:"label-space"},checked:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0}};static styles=[n,c,s`
       :host {
         display: block;

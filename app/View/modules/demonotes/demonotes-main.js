@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 import{LitElement as w,css as k,html as f,nothing as d}from"../../lit.js";import{tokens as $}from"../../components/theme.js";import{locale as y,source as v,subscribe as C,unsubscribe as T}from"../../utils/i18n.js";import*as a from"../../service/router.js";import{TableView as q}from"../../service/tableview.js";import"../../components/effwerk-table-card.js";import"../../components/effwerk-table.js";import"../../components/effwerk-filter.js";import"../../components/effwerk-page.js";import"../../components/effwerk-fieldset.js";import"../../components/effwerk-readout.js";import"../../components/effwerk-button.js";import{NOTES as c,NOTE_TAGS as u,matches as x}from"./service/demonotesdata.js";const r=v("demonotes"),p=s=>u.find(t=>t.value===s)?.label??s;class E extends w{#e=new q(this,"demonotes.notes");static properties={route:{attribute:!1},tab:{attribute:!1},module:{attribute:!1},signal:{attribute:!1}};static styles=[$,k`
       :host {
         display: block;

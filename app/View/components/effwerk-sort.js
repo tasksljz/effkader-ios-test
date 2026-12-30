@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 import{LitElement as o,html as f,css as n}from"../lit.js";import{tokens as a,resetButton as c,trimTextBox as p,selectMenu as d}from"./theme.js";import{normalizeDirection as l}from"./utils/sort.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import"./effwerk-menu.js";import{T as r,subscribe as k,unsubscribe as u}from"./utils/i18n.js";class h extends o{static properties={options:{attribute:!1},key:{type:String,reflect:!0},direction:{type:String,reflect:!0},label:{type:String},disabled:{type:Boolean,reflect:!0}};static styles=[a,c,n`
       :host {
         /* pill 的底色在宿主上先算好再往下传：pill 摆在 effwerk-menu 的 anchor 槽里，

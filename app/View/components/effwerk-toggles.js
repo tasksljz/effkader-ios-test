@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 import{LitElement as a,html as i,css as l,nothing as o}from"../lit.js";import{tokens as n,resetButton as d}from"./theme.js";import{toggleSegmentStyles as f,renderToggleSegment as g}from"./utils/toggleSegment.js";import{stateChanged as b}from"./utils/state.js";class h extends a{static properties={items:{attribute:!1},label:{type:String},disabled:{type:Boolean,reflect:!0}};static styles=[n,d,f,l`
       :host {
         /* 底色在宿主上先算好再往下传（同 effwerk-filter 的 --filter-fill）：effwerk-table-card 的 flat 换白底写在宿主上 */

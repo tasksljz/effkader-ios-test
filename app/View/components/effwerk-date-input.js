@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 import{LitElement as l,html as n,css as h,nothing as p}from"../lit.js";import{tokens as f}from"./theme.js";import{dayMask as u,formatIsoDay as s,parseDay as d}from"./utils/format.js";import{partsOf as i}from"./utils/calendar.js";import{stateChanged as c}from"./utils/state.js";import{FormControl as m}from"./utils/formControl.js";import"./effwerk-input.js";import"./effwerk-icon-button.js";import"./effwerk-popover.js";import"./effwerk-calendar.js";import{T as o,subscribe as b,unsubscribe as k}from"./utils/i18n.js";class y extends m(l){static properties={label:{type:String},ariaLabel:{type:String,attribute:"aria-label"},hint:{type:String},help:{type:String},required:{type:Boolean},placeholder:{type:String},value:{type:String},readonly:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},error:{type:String},pastYears:{type:Number,attribute:"past-years"},futureYears:{type:Number,attribute:"future-years"},today:{type:String},min:{type:String},max:{type:String}};static styles=[f,h`
       :host {
         display: block;

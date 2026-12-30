@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 var e={key:"demotasks",label:"Tasks",order:151,parent:"demogroup",perms:{"demotasks.view":{label:"View tasks"}},tabs:[{key:"main",label:"Tasks",path:"/demotasks",perm:"demotasks.view",entry:"modules/demotasks/demotasks-main.js"}],headerMenu:[{key:"demotasks-settings",label:"Settings",entry:"modules/demotasks/demotasks-settings.js"}]};export{e as default};

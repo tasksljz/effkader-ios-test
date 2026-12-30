@@ -3,7 +3,7 @@ name: crash-verify
 on:
   push:
     branches: [claude/project-thread-8vyf0w]
-    paths: [tests/crash-verify.mjs, .github/workflows/crash-verify.yml]
+    paths: [tests/crash-verify.mjs, .github/workflows/crash-verify.yml, VERSION]
   workflow_dispatch:
 jobs:
   crash:

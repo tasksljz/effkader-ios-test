@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 var f=Object.defineProperty;var s=(t,o)=>f(t,"name",{value:o,configurable:!0});import*as a from"../../../Core/Rules/Time.mjs";import*as d from"./Queries.mjs";const y=30,D=s(t=>{const o=a.today(),e=a.addDays(o,1-y),n=d.created(t,{from:e,to:o}),m=new Map(n.map(r=>[r.day,r.items])),i=Array.from({length:y},(r,p)=>{const c=a.addDays(e,p);return{day:c,items:m.get(c)??0}});return{from:e,to:o,rows:n,daily:i}},"created"),l=s(t=>({count:d.createdOn(t,a.today())}),"todayTile");export{D as created,l as todayTile};

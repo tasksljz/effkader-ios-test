@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build d87327b947dd0495 */
+/*! © 2026 effwerk · build 2a74e3c4503e79d9 */
 var t=Object.defineProperty;var s=(e,i)=>t(e,"name",{value:i,configurable:!0});import*as r from"./Queries.mjs";function f(e,i,m){return i==="demo_item"?r.isVisible(e,Number(m)):i==="demo_item_file"?r.isBodyFileVisible(e,Number(m)):i==="demo_item_attachment"?r.isAttachmentVisible(e,Number(m)):!1}s(f,"fileAccess");export{f as fileAccess};
