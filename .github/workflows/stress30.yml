@@ -1,0 +1,20 @@
+# 0.2.296（app6）30 分钟压力测试：每秒 50、100、200、400 个各 7.5 分钟（开环、不重试）
+name: stress30
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/stress30.yml]
+  workflow_dispatch:
+jobs:
+  stress:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 每档 450 秒
+        shell: bash
+        run: node tests/soak-diag.mjs app6 app6 50,100,200,400 450
