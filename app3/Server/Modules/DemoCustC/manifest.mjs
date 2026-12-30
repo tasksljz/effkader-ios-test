@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build d85259df2e530940 */
+var e={key:"democustc",label:"C1003",sublabel:"Contoso Ltd",order:163,parent:"democustomers",permGroup:{key:"democust",label:"Customers"},perms:{"democustc.view":{label:"View bills"},"democustc.edit":{label:"Edit bills",requires:["democustc.view"]}},tabs:[{key:"main",label:"Bills",path:"/democustc",perm:"democustc.view",entry:"modules/democustc/democustc-main.js"}]};export{e as default};

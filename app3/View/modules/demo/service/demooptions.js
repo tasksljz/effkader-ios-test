@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build d85259df2e530940 */
+import{locale as a}from"../../../utils/i18n.js";import{CATEGORY as t,CATEGORY_LABEL as i,label as m}from"./demoenums.js";function p(e,n,{last:o=[]}={}){const l=new Intl.Collator(a());return[...e.filter(r=>!o.includes(r)).map(r=>[r,m(n,r)]).sort((r,c)=>l.compare(r[1],c[1])).map(([r])=>r),...o.filter(r=>e.includes(r))]}const f=(e=Object.values(t))=>p(e,i,{last:[t.OTHER]});export{f as categoriesInOrder,p as inLabelOrder};

@@ -1,0 +1,25 @@
+// zh-Hans：语言包（docs/I18N.md §4）：只放旁边这些代码自己的文案，通用词落到框架包 / Core 包。
+// 由 dev/tools/lang-sync.mjs 维护：新键值为空串（等着翻译），源码里不再用的键加 __DEPRECATED__ 前缀保留。
+export default {
+  "All categories": "全部分类",
+  "Notes": "笔记",
+  "Title": "标题",
+  "Date": "日期",
+  "No matching notes": "没有符合条件的笔记",
+  "View item": "查看条目",
+  "Meeting": "会议",
+  "Idea": "想法",
+  "Reference": "参考资料",
+  "Weekly team meeting": "每周团队会议",
+  "The delivery dates for December were agreed. The next meeting is on Friday.": "已商定 12 月的交货日期。下次会议在周五。",
+  "Shorter picking routes": "缩短拣货路线",
+  "Fast-moving items could be stored closer to the packing area.": "周转快的物品可以存放在离包装区更近的位置。",
+  "Opening hours of the warehouse": "仓库营业时间",
+  "Monday to Friday from 07:00 to 17:00, Saturday by appointment.": "周一至周五 07:00 至 17:00，周六需预约。",
+  "Supplier review": "供应商评估",
+  "Two suppliers missed the agreed delivery time in October.": "10 月有两家供应商未按约定时间交货。",
+  "Labels with QR codes": "带二维码的标签",
+  "Shelf labels with QR codes would speed up the stock count.": "带二维码的货架标签可以加快盘点。",
+  "Contact persons at the carrier": "承运商联系人",
+  "Questions about shipments go to the customer service of the carrier.": "有关货件的问题请联系承运商的客户服务。",
+};

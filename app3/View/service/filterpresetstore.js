@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build d85259df2e530940 */
+import*as r from"./api.js";function c(t,{signal:a=()=>{}}={}){const o=async n=>{try{return await n()}catch(e){if(e instanceof r.ApiError&&e.status>=400&&e.status<500&&e.status!==401)return{ok:!1,error:e.message};throw e}};return Object.freeze({list(){return r.get(t,void 0,{signal:a()})},create(n,{name:e,conditions:s}){return o(()=>r.post(t,{name:e,conditions:s}))},update(n,e,s){return o(()=>r.patch(`${t}/${encodeURIComponent(e)}`,s))},remove(n,e){return o(()=>r.del(`${t}/${encodeURIComponent(e)}`))}})}export{c as presetStore};
