@@ -1,0 +1,20 @@
+# 0.2.293 长跑：200/s 连续 200 分钟（代替跑的是旧代码、脚本日志撑爆的 soak3/soak4）
+name: soak8
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/soak8.yml]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 200/s 连续 200 分钟诊断（app3 = 0.2.293：停一下最多 1 秒、停满后退让 10 秒）：另记 503 的错误码、服务端全部告警、同一块盘每秒刷盘耗时
+        shell: bash
+        run: node tests/soak-diag.mjs app3 app3 200 12000

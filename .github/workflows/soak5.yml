@@ -3,7 +3,7 @@ name: soak5
 on:
   push:
     branches: [claude/project-thread-8vyf0w]
-    paths: [.github/workflows/soak5.yml, tests/soak-diag.mjs]
+    paths: [.github/workflows/soak5.yml]
   workflow_dispatch:
 jobs:
   soak:

@@ -37,9 +37,20 @@ async function startServer(mode, port) {
   if (!decl || !decl.test(src)) throw new Error('Demo Domain.mjs 里找不到单号位数');
   writeFileSync(dom, src.replace(decl, `$1${name}=8$2`));
   const child = spawn(process.execPath, ['Server.mjs'], { cwd: app, stdio: ['ignore', 'pipe', 'pipe'] });
+  // 只留告警、错误和启动输出；逐条的请求日志（慢请求 warn）只计数，不然几小时下来字符串超过上限
   let log = '';
-  child.stdout.on('data', (d) => { log += d; });
-  child.stderr.on('data', (d) => { log += d; });
+  let part = '';
+  let requestLines = 0;
+  const keep = (d) => {
+    const lines = (part + d).split('\n');
+    part = lines.pop();
+    for (const l of lines) {
+      if (/ warn \S+ request /.test(l)) { requestLines++; continue; }
+      if (log.length < 50_000_000) log += l + '\n';
+    }
+  };
+  child.stdout.on('data', keep);
+  child.stderr.on('data', keep);
   const base = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 120; i++) {
     if (child.exitCode !== null) throw new Error(`服务退出了：\n${log}`);
