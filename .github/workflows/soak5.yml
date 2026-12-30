@@ -1,0 +1,20 @@
+# 诊断第 7–8 分钟的集中失败：503 的错误码、服务端告警、磁盘刷盘耗时
+name: soak5
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/soak5.yml, tests/soak-diag.mjs]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 连续 60 分钟诊断（app2 = 48d921a）：另记 503 的错误码、服务端全部告警、同一块盘每秒刷盘耗时
+        shell: bash
+        run: node tests/soak-diag.mjs app2 app2 200 3600
