@@ -4,6 +4,8 @@
 //   cur      现状：线程每秒一次；WAL 超过 4000 页时打开主连接的自动检查点（1000 页），回落后关掉
 //   loop     线程追不上时不等、马上再做一轮（追上了才等 1 秒）；主连接从不做检查点
 //   pause    同 cur，但打开主连接自动检查点期间让线程停手（不和主连接抢检查点锁）
+//   auto     没有检查点线程：主连接按 SQLite 缺省自动检查点（1000 页）
+//   assist   线程每秒一次；线程报的 WAL 超过 4000 页时主连接补一次 PASSIVE
 //   loopcap  同 loop；WAL 超过 LIMIT 页时主连接做一次 PASSIVE 兜底（不常开自动检查点）
 // 用法：node tests/ckpt-exp.mjs <做法,…> <每秒请求> <秒数>
 import { DatabaseSync } from 'node:sqlite';
@@ -16,7 +18,7 @@ import { randomBytes } from 'node:crypto';
 if (!isMainThread) {
   const db = new DatabaseSync(workerData.path);
   db.exec('PRAGMA busy_timeout=1000');
-  let paused = false, stop = false;
+  let paused = workerData.mode === 'auto', stop = false;
   parentPort.on('message', (m) => { if (m === 'pause') paused = true; else if (m === 'resume') paused = false; else if (m === 'stop') stop = true; });
   const tick = () => {
     if (stop) { db.close(); parentPort.postMessage({ stopped: true }); return; }
@@ -32,7 +34,7 @@ if (!isMainThread) {
   };
   setTimeout(tick, 1000);
 } else {
-  const MODES = (process.argv[2] ?? 'cur,assist').split(',');
+  const MODES = (process.argv[2] ?? 'auto,assist').split(',');
   const RATE = Number(process.argv[3] ?? 400);
   const SECONDS = Number(process.argv[4] ?? 60);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -53,6 +55,7 @@ if (!isMainThread) {
     db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
     const insA = db.prepare('INSERT INTO audit (entity_id, diff) VALUES (?, ?)');
     const insI = db.prepare('INSERT INTO idem (k, body) VALUES (?, ?)');
+    if (mode === 'auto') db.exec('PRAGMA wal_autocheckpoint=1000'); // 没有检查点线程：SQLite 缺省，提交的连接当场做
     const w = new Worker(new URL(import.meta.url), { workerData: { path, mode } });
     const commits = [];
     let long = false, calm = 0, walMax = 0, workerMax = 0, longEnter = 0;

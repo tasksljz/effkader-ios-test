@@ -1,4 +1,4 @@
-# effKader PR 83：检查点做法对比（cur 现状 / assist 主连接在 WAL 太长时补一次 PASSIVE），看 WAL 最大长度和主线程最长被堵多久
+# effKader PR 83：检查点做法对比（auto 去掉线程 / cur 现状 / assist 主连接在 WAL 太长时补一次 PASSIVE），看 WAL 最大长度和主线程最长被堵多久
 name: ckpt-exp
 on:
   push:
@@ -20,4 +20,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
-      - run: node tests/ckpt-exp.mjs cur,assist ${{ matrix.rate }} 300
+      - run: node tests/ckpt-exp.mjs auto,assist,cur ${{ matrix.rate }} 300
