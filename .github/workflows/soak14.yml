@@ -1,0 +1,20 @@
+# 0.2.295（app4）带重试长跑：客户端一条数据一个幂等键，失败带同一个键重试；跑完核对每一条都在库里、没有重复
+name: soak14
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/soak14.yml]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 连续 60 分钟（app4 = 0.2.295，每秒 200 个，客户端带键重试，最后核对写全）
+        shell: bash
+        run: node tests/soak-retry.mjs app4 app4 200 3600
