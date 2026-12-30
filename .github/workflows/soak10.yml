@@ -1,0 +1,20 @@
+# 0.2.295（一组最多 500 个）诊断长跑
+name: soak10
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/soak10.yml]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 连续 60 分钟诊断（app4 = 0.2.295：一组最多 500 个）：另记 503 的错误码、服务端全部告警、同一块盘每秒刷盘耗时
+        shell: bash
+        run: node tests/soak-diag.mjs app4 app4 200 3600
