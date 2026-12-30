@@ -1,0 +1,20 @@
+# 0.2.296 测峰值：不带幂等键、不重试，每秒 100–1000 个逐档各 4 分钟
+name: peak-nokey
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/peak-nokey.yml]
+  workflow_dispatch:
+jobs:
+  stress:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 每档 4 分钟
+        shell: bash
+        run: node tests/soak-diag.mjs app6 app6 100,200,300,400,600,800,1000 240
