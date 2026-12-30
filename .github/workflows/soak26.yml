@@ -1,0 +1,20 @@
+# 带幂等键重试，64 条长连接，最后核对写全
+name: soak26
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/soak26.yml]
+  workflow_dispatch:
+jobs:
+  soak:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 30 分钟（app7 = 0.2.297，每秒 100 个，带幂等键重试，64 条长连接，最后核对写全）
+        shell: bash
+        run: node tests/soak-retry.mjs app7 app7 100 1800 64

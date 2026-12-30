@@ -1,0 +1,20 @@
+# 对照：0.2.296 测峰值（和 peak-key7 同时跑）：带幂等键重试、64 条长连接，每秒 50–250 个逐档各 4 分钟
+name: peak-key6b
+on:
+  push:
+    branches: [claude/project-thread-8vyf0w]
+    paths: [.github/workflows/peak-key6b.yml]
+  workflow_dispatch:
+jobs:
+  stress:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: 每档 4 分钟
+        shell: bash
+        run: node tests/soak-retry.mjs app6 app6 50,75,100,125,150,200,250 240 64

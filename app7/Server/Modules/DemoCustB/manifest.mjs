@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build 7fe11f1370a4e300 */
+var e={key:"democustb",label:"C1002",sublabel:"Bravo Logistics B.V.",order:162,parent:"democustomers",permGroup:{key:"democust",label:"Customers"},perms:{"democustb.view":{label:"View bills"},"democustb.edit":{label:"Edit bills",requires:["democustb.view"]}},tabs:[{key:"main",label:"Bills",path:"/democustb",perm:"democustb.view",entry:"modules/democustb/democustb-main.js"}]};export{e as default};

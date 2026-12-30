@@ -1,0 +1,24 @@
+{
+  "type": "module",
+  "version": "0.2.297",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node Server/Main.mjs"
+  },
+  "framework": {
+    "effkader": "0.2.297",
+    "extensions": [],
+    "solution": null,
+    "source": true
+  },
+  "build": {
+    "git": {
+      "commit": "268673b6b00484b990827eeffb488964b4decafa",
+      "dirty": true
+    },
+    "builtAt": "2026-12-30T14:10:14.131Z",
+    "id": "7fe11f1370a4e300"
+  }
+}
